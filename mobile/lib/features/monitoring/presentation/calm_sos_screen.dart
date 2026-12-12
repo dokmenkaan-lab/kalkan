@@ -49,7 +49,7 @@ class CalmSosScreen extends StatelessWidget {
                       Expanded(
                         child: _PictureActionTile(
                           icon: Icons.medical_information_rounded,
-                          label: 'Acil Kartım',
+                          label: 'Emergency Card',
                           color: const Color(0xFF1E3A5F),
                           onTap: () {},
                         ),
@@ -58,7 +58,7 @@ class CalmSosScreen extends StatelessWidget {
                       Expanded(
                         child: _PictureActionTile(
                           icon: Icons.family_restroom_rounded,
-                          label: 'Ailemi Ara',
+                          label: 'Call Family',
                           color: const Color(0xFF1E4D3B),
                           onTap: () {},
                         ),
@@ -142,12 +142,12 @@ class _SingleTapSosButton extends StatelessWidget {
           Icon(Icons.front_hand_rounded, size: 72),
           SizedBox(height: 16),
           Text(
-            'YARDIM İSTE',
+            'REQUEST HELP',
             style: TextStyle(fontSize: 32, fontWeight: FontWeight.w800),
           ),
           SizedBox(height: 8),
           Text(
-            'Dokunursan yakınlarına haber verilir',
+            'Tap to notify your trusted contacts',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
           ),
         ],
@@ -177,7 +177,7 @@ class _CalmCancelButton extends StatelessWidget {
           Icon(Icons.check_circle_outline_rounded, size: 80),
           SizedBox(height: 16),
           Text(
-            'İYİYİM / İPTAL ET',
+            'I AM OKAY / CANCEL',
             style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
           ),
         ],

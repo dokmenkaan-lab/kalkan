@@ -9,7 +9,7 @@ class MonitoringUiState {
     required this.isListeningActive,
     required this.isOfflineMode,
     required this.primaryReasonLabel,
-    this.statusMessage = 'Güvendesin. Kalkan sessizce nöbette.',
+    this.statusMessage = 'You are safe. Kalkan is quietly watching.',
   });
 
   final AlarmLevel alarmLevel;
@@ -106,7 +106,7 @@ class MonitoringViewModel extends ChangeNotifier {
       alarmLevel: AlarmLevel.idle,
       riskScorePercent: 0,
       primaryReasonLabel: 'normal',
-      statusMessage: 'İptal edildi. Güvendesin.',
+      statusMessage: 'Cancelled. You are safe.',
     );
     notifyListeners();
   }
@@ -114,15 +114,15 @@ class MonitoringViewModel extends ChangeNotifier {
   String _messageForLevel(AlarmLevel level) {
     switch (level) {
       case AlarmLevel.idle:
-        return 'Güvendesin. Kalkan sessizce nöbette.';
+        return 'You are safe. Kalkan is quietly watching.';
       case AlarmLevel.level1CheckIn:
-        return 'Kötü durumda mısın? İyiysen aşağıdaki yeşil tuşa dokun.';
+        return 'Are you in trouble? Tap the green button if you are okay.';
       case AlarmLevel.level2GentleAlert:
-        return 'İyiysen iptal et. Yanıt vermezsen yakınlarına haber verilecek.';
+        return 'Cancel if you are okay. Your contacts will be notified soon.';
       case AlarmLevel.level3ContactAlert:
-        return 'Yakınlarına konum ve durum bilgisi gönderiliyor.';
+        return 'Sending your location and status to trusted contacts.';
       case AlarmLevel.level4Emergency:
-        return 'Acil durum aktif. 112 yönlendirmesi ve canlı konum paylaşıldı.';
+        return 'Emergency active. 112 guidance and live location shared.';
     }
   }
 }

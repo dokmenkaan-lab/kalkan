@@ -14,7 +14,7 @@ void main() {
     );
 
     expect(find.byKey(const Key('sos_button')), findsOneWidget);
-    expect(find.text('YARDIM İSTE'), findsOneWidget);
+    expect(find.text('REQUEST HELP'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('sos_button')));
     await tester.pumpAndSettle();
