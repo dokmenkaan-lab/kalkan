@@ -89,7 +89,7 @@ Exposed ports:
 
 ```bash
 cd server
-npm ci
+npm install
 npm test          # Run Jest unit tests
 npm run build     # Compile TypeScript to dist/
 npm run start:dev # Start dev server on port 3000
