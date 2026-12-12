@@ -76,6 +76,21 @@ jobs:
               t = t.replace("minSdk = flutter.minSdkVersion", "minSdk = 26")
               t += "\ndependencies {\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.4\")\n}\n"
               kts.write_text(t)
+          root_kts = pathlib.Path("android/build.gradle.kts")
+          if root_kts.exists():
+              rt = root_kts.read_text()
+              hook = """    if (project.name != "app") {
+                  afterEvaluate {
+                      if (extensions.findByName("android") != null) {
+                          extensions.configure<com.android.build.gradle.BaseExtension>("android") {
+                              compileSdkVersion(35)
+                          }
+                      }
+                  }
+              }
+              project.evaluationDependsOn(":app")"""
+              rt = rt.replace("project.evaluationDependsOn(\":app\")", hook)
+              root_kts.write_text(rt)
           '
       - run: flutter pub get
       - run: flutter build apk --release
