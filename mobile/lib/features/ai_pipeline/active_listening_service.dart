@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'package:kalkan_core/kalkan_core.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import '../monitoring/presentation/monitoring_view_model.dart';
@@ -119,8 +118,8 @@ class ActiveListeningService {
 
   Future<bool> start() async {
     if (_running) return true;
-    final micStatus = await Permission.microphone.request();
-    if (!micStatus.isGranted) return false;
+    final hasPerm = await _recorder.hasPermission();
+    if (!hasPerm) return false;
 
     _running = true;
 
