@@ -21,6 +21,11 @@ class DistressKeywordMatcher {
     'boguluyorum': 0.98,
     'nefes alamiyorum': 0.98,
     'help': 0.92,
+    'emergency': 0.92,
+    'police': 0.90,
+    'ambulance': 0.92,
+    'doctor': 0.85,
+    'hurt': 0.85,
     'fire': 0.90,
     'cant breathe': 0.96,
   };
@@ -55,7 +60,7 @@ class DistressKeywordMatcher {
       _recentHits.add(timestamp);
       final cutoff = timestamp.subtract(const Duration(seconds: 45));
       _recentHits.removeWhere((t) => t.isBefore(cutoff));
-      if (_recentHits.length >= 3) {
+      if (_recentHits.length >= 2) {
         hits.add(Observation(
           type: SignalType.repeatedHelpRequest,
           confidence: 0.94,

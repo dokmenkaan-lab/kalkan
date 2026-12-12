@@ -76,7 +76,7 @@ class RiskAssessment {
 ///    can bypass the single-modality cap so life-threatening events escalate.
 class RiskFusionEngine {
   RiskFusionEngine({
-    this.singleModalityCap = 0.52,
+    this.singleModalityCap = 0.62,
     this.corroborationBoostPerExtraGroup = 0.12,
     this.retentionWindow = const Duration(minutes: 15),
   });

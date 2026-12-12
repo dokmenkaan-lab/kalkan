@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 
 void main() {
   group('RiskFusionEngine', () {
-    test('caps single non-critical microphone scream below Level 1 threshold',
+    test('caps single non-critical microphone scream at soft Level 1 range',
         () {
       final engine = RiskFusionEngine();
       final now = DateTime.utc(2026, 12, 12, 18, 0, 0);
@@ -17,7 +17,7 @@ void main() {
       final assessment = engine.evaluate(now);
       expect(assessment.independentSensorGroups, {SensorGroup.microphone});
       expect(assessment.hasCriticalSingleton, isFalse);
-      expect(assessment.score, lessThan(0.55));
+      expect(assessment.score, lessThanOrEqualTo(0.62));
     });
 
     test('corroborated scream + fall + immobility exceeds 0.90', () {

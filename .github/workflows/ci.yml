@@ -80,7 +80,7 @@ jobs:
           if manifest.exists():
               m = manifest.read_text()
               if "RECORD_AUDIO" not in m:
-                  m = m.replace("<application", "    <uses-permission android:name=\"android.permission.RECORD_AUDIO\"/>\n    <application", 1)
+                  m = m.replace("<application", "    <uses-permission android:name=\"android.permission.RECORD_AUDIO\"/>\n    <uses-permission android:name=\"android.permission.INTERNET\"/>\n    <queries>\n        <intent>\n            <action android:name=\"android.speech.RecognitionService\" />\n        </intent>\n    </queries>\n    <application", 1)
                   manifest.write_text(m)
           root_kts = pathlib.Path("android/build.gradle.kts")
           if root_kts.exists():

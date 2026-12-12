@@ -31,7 +31,9 @@ class CalmSosScreen extends StatelessWidget {
                     level: state.alarmLevel,
                     message: state.statusMessage,
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 12),
+                  _LiveSensorStrip(state: state),
+                  const SizedBox(height: 20),
                   Expanded(
                     child: isAlertActive
                         ? _CalmCancelButton(
@@ -71,6 +73,75 @@ class CalmSosScreen extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _LiveSensorStrip extends StatelessWidget {
+  const _LiveSensorStrip({required this.state});
+
+  final MonitoringUiState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1E293B),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.white12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                state.isListeningActive ? Icons.mic : Icons.mic_off,
+                color: state.isListeningActive
+                    ? const Color(0xFF34D399)
+                    : Colors.white38,
+                size: 18,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                state.isListeningActive ? 'Listening' : 'Mic Off',
+                style: const TextStyle(color: Colors.white70, fontSize: 13),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: state.soundLevel,
+                    minHeight: 6,
+                    backgroundColor: Colors.white12,
+                    valueColor: const AlwaysStoppedAnimation(Color(0xFF34D399)),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                'Risk ${state.riskScorePercent}%',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          if (state.lastHeardText.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              'Heard: "${state.lastHeardText}"',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: Colors.white54, fontSize: 12),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

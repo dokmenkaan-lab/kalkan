@@ -9,6 +9,8 @@ class MonitoringUiState {
     required this.isListeningActive,
     required this.isOfflineMode,
     required this.primaryReasonLabel,
+    this.soundLevel = 0.0,
+    this.lastHeardText = '',
     this.statusMessage = 'You are safe. Kalkan is quietly watching.',
   });
 
@@ -17,6 +19,8 @@ class MonitoringUiState {
   final bool isListeningActive;
   final bool isOfflineMode;
   final String primaryReasonLabel;
+  final double soundLevel;
+  final String lastHeardText;
   final String statusMessage;
 
   MonitoringUiState copyWith({
@@ -25,6 +29,8 @@ class MonitoringUiState {
     bool? isListeningActive,
     bool? isOfflineMode,
     String? primaryReasonLabel,
+    double? soundLevel,
+    String? lastHeardText,
     String? statusMessage,
   }) {
     return MonitoringUiState(
@@ -33,6 +39,8 @@ class MonitoringUiState {
       isListeningActive: isListeningActive ?? this.isListeningActive,
       isOfflineMode: isOfflineMode ?? this.isOfflineMode,
       primaryReasonLabel: primaryReasonLabel ?? this.primaryReasonLabel,
+      soundLevel: soundLevel ?? this.soundLevel,
+      lastHeardText: lastHeardText ?? this.lastHeardText,
       statusMessage: statusMessage ?? this.statusMessage,
     );
   }
@@ -97,6 +105,21 @@ class MonitoringViewModel extends ChangeNotifier {
       ),
       now: now,
     );
+  }
+
+  void updateListeningStatus({required bool active}) {
+    _state = _state.copyWith(isListeningActive: active);
+    notifyListeners();
+  }
+
+  void updateSoundLevel(double level) {
+    _state = _state.copyWith(soundLevel: level.clamp(0.0, 1.0));
+    notifyListeners();
+  }
+
+  void updateLiveTranscript(String text) {
+    _state = _state.copyWith(lastHeardText: text);
+    notifyListeners();
   }
 
   void cancelByUser(DateTime now) {
