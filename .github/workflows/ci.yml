@@ -76,6 +76,12 @@ jobs:
               t = t.replace("minSdk = flutter.minSdkVersion", "minSdk = 26")
               t += "\ndependencies {\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.4\")\n}\n"
               kts.write_text(t)
+          manifest = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+          if manifest.exists():
+              m = manifest.read_text()
+              if "RECORD_AUDIO" not in m:
+                  m = m.replace("<application", "    <uses-permission android:name=\"android.permission.RECORD_AUDIO\"/>\n    <application", 1)
+                  manifest.write_text(m)
           root_kts = pathlib.Path("android/build.gradle.kts")
           if root_kts.exists():
               rt = root_kts.read_text()
